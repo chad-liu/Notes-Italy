@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>義大利導覽</title>
+<meta name="description" content="義大利旅遊筆記：威尼斯、馬泰拉、那不勒斯、龐貝、羅馬、托斯卡尼、佛羅倫斯、米蘭">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='1' height='2' fill='%23009246'/><rect x='1' width='1' height='2' fill='%23fff'/><rect x='2' width='1' height='2' fill='%23ce2b37'/></svg>">
+<style>
+:root{
+  --bg:#f2f5f7;--panel:#ffffff;--ink:#22303a;--muted:#5d7784;--line:#d5dfe5;
+  --accent:#285b78;--accent2:#17324d;--hot:#b8442a;
+  --side:#f7f9fb;--hover:#e8eef2;--sel:#dce8f0;
+  --it-g:#009246;--it-r:#ce2b37;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  display:flex;flex-direction:column;overflow:hidden}
+
+/* ---- 頂部列 ---- */
+#top{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);
+  border-bottom:1px solid var(--line);flex:0 0 auto;flex-wrap:wrap;position:relative}
+#top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+  background:linear-gradient(90deg,var(--it-g) 0 33.3%,#fff 33.3% 66.6%,var(--it-r) 66.6%)}
+#top h1{font-size:15px;margin:0;letter-spacing:.06em;color:var(--accent2);white-space:nowrap}
+#q{flex:1;min-width:150px;max-width:340px;padding:6px 10px;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+#q:focus{outline:none;border-color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;
+  padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#zl{font-size:11.5px;color:var(--muted);min-width:38px;text-align:center}
+
+/* ---- 主體 ---- */
+#main{flex:1;display:flex;min-height:0;position:relative}
+#side{width:260px;flex:0 0 auto;background:var(--side);border-right:1px solid var(--line);
+  overflow:auto;padding:6px 0 20px}
+#side.hide{display:none}
+#gutter{width:5px;flex:0 0 auto;cursor:col-resize;background:transparent}
+#gutter:hover{background:var(--accent)}
+#work{flex:1;display:flex;flex-direction:column;min-width:0}
+
+/* ---- 樹狀選單 ---- */
+.fold{user-select:none}
+.fold>.hd{display:flex;align-items:center;gap:6px;padding:6px 10px;cursor:pointer;
+  font-weight:600;color:var(--accent2);font-size:13.5px}
+.fold>.hd:hover{background:var(--hover)}
+.fold>.hd .cnt{margin-left:auto;font-weight:400;font-size:11px;color:var(--muted)}
+.fold>.hd .ar{width:10px;text-align:center;font-size:10px;color:var(--muted)}
+.fold.closed>ul{display:none}
+.fold ul{list-style:none;margin:0;padding:0}
+.fold li{padding:5px 10px 5px 28px;cursor:pointer;font-size:13px;
+  color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold li:hover{background:var(--hover)}
+.fold li.on{background:var(--sel);font-weight:600}
+.fold li .no{color:var(--muted);font-size:10px;margin-left:6px;font-weight:400}
+.fold li.hid,.fold.hid{display:none}
+/* 子資料夾（介紹／景點／美食）：分組節點，點擊只切換展開 */
+.fold ul.children{list-style:none;margin:0;padding:0}
+.fold li.group{padding-left:12px}
+.fold li .tgl{display:inline-block;width:16px;text-align:center;font-size:9px;color:var(--muted)}
+.fold li.closed>ul.children{display:none}
+.fold li ul.children li{padding-left:46px;font-size:12.5px;font-weight:400}
+.fold li ul.children li.on{font-weight:600}
+#noHit{display:none;padding:14px;color:var(--muted);font-size:12.5px}
+
+/* ---- 分頁 ---- */
+#tabs{display:flex;gap:2px;padding:6px 8px 0;background:var(--panel);
+  border-bottom:1px solid var(--line);overflow-x:auto;flex:0 0 auto}
+.tab{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--line);
+  border-bottom:0;border-radius:6px 6px 0 0;background:var(--bg);cursor:pointer;
+  font-size:12.5px;white-space:nowrap;max-width:230px}
+.tab.on{background:var(--panel);border-color:var(--accent);color:var(--accent2);font-weight:600}
+.tab .nm{overflow:hidden;text-overflow:ellipsis}
+.tab .x{color:var(--muted);font-size:14px;line-height:1}
+.tab .x:hover{color:var(--hot)}
+.tab.add{color:var(--muted);font-weight:700;padding:6px 12px;background:transparent;border-style:dashed}
+.tab.add:hover{background:var(--hover);color:var(--accent2);border-color:var(--accent)}
+
+/* ---- 工具列 ---- */
+#bar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);flex:0 0 auto}
+#bar .path{font-size:11.5px;color:var(--muted);flex:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bar a{font-size:11.5px;color:var(--accent);text-decoration:none;white-space:nowrap}
+#bar a:hover{text-decoration:underline}
+
+/* ---- 內容區 ---- */
+#panes{flex:1;min-height:0;display:flex}
+iframe{border:0;width:100%;height:100%;background:#fff}
+#empty{flex:1;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:13.5px;text-align:center;line-height:2;padding:20px}
+#empty b{color:var(--accent2);font-size:18px;letter-spacing:.08em}
+
+/* ---- 手機：左欄改成覆蓋式抽屜，選完檔案自動收起 ---- */
+@media (max-width:760px){
+  #top{gap:8px;padding:8px 10px}
+  #q{order:5;max-width:none;flex-basis:100%}
+  #fsDn,#fsUp,#zl{display:none}
+  #gutter{display:none}
+  #side{position:absolute;z-index:5;top:0;bottom:0;left:0;width:82vw!important;max-width:320px;
+    box-shadow:4px 0 16px rgba(0,0,0,.15)}
+  .fold li{padding-top:8px;padding-bottom:8px}
+  .fold>.hd{padding-top:9px;padding-bottom:9px}
+  .kbd{display:none}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <button class="btn" id="tog" title="收合／展開左欄">☰</button>
+  <h1>義大利導覽</h1>
+  <input id="q" type="search" placeholder="搜尋城市或頁面…（Ctrl+F）" autocomplete="off">
+  <button class="btn" id="fsDn" title="縮小右邊內容">A−</button>
+  <span id="zl">100%</span>
+  <button class="btn" id="fsUp" title="放大右邊內容">A+</button>
+</div>
+
+<div id="main">
+  <aside id="side"><div id="noHit">找不到符合的頁面</div></aside>
+  <div id="gutter"></div>
+  <section id="work">
+    <div id="tabs"></div>
+    <div id="bar" style="display:none"><span class="path"></span><a id="pop" target="_blank" rel="noopener">新視窗開啟 ↗</a></div>
+    <div id="empty"><div><b>Benvenuti in Italia</b><br>從左欄挑一個城市與頁面開始閱讀<br><span class="kbd">單擊會取代目前分頁，要另開請按分頁列的「＋」（Ctrl+T）</span></div></div>
+    <div id="panes" style="display:none"><iframe id="view" title="內容"></iframe></div>
+  </section>
+</div>
+<script>
+// 下一行由 build.js 自動產生，請勿手動編輯
+var TREE = [{"name":"總覽","total":1,"files":[{"n":"義大利披薩介紹.html","p":"1-總覽/義大利披薩介紹.html","s":19900}]},{"name":"威尼斯","total":2,"files":[{"group":true,"n":"介紹","total":2,"children":[{"n":"威尼斯共和國大事記.html","p":"2-威尼斯/介紹/威尼斯共和國大事記.html","s":64355},{"n":"威尼斯導覽.html","p":"2-威尼斯/介紹/威尼斯導覽.html","s":35116}]}]},{"name":"馬泰拉","total":1,"files":[{"group":true,"n":"介紹","total":1,"children":[{"n":"馬泰拉導覽.html","p":"3-馬泰拉/介紹/馬泰拉導覽.html","s":26245}]}]},{"name":"托斯卡尼","total":1,"files":[{"group":true,"n":"介紹","total":1,"children":[{"n":"西恩那導覽.html","p":"7-托斯卡尼/介紹/西恩那導覽.html","s":28895}]}]},{"name":"佛羅倫斯","total":1,"files":[{"group":true,"n":"介紹","total":1,"children":[{"n":"佛羅倫斯導覽.html","p":"8-佛羅倫斯/介紹/佛羅倫斯導覽.html","s":34322}]}]}];
+var tabs = [], active = -1;
+var $ = function(s){ return document.querySelector(s); };
+var mobile = function(){ return window.matchMedia('(max-width:760px)').matches; };
+
+/* ---------- localStorage 小工具 ---------- */
+function LS(k, v){
+  try{
+    if (v === undefined) { var r = localStorage.getItem('it.'+k); return r===null?null:JSON.parse(r); }
+    localStorage.setItem('it.'+k, JSON.stringify(v));
+  }catch(e){}
+}
+
+/* ---------- 內容縮放 ---------- */
+/* 用 zoom 讓整頁（含 SVG 圖表）等比縮放；只改 font-size 會變成內文放大但圖表不動 */
+var zoom = LS('zoom') || 1, zoomOK = true;
+function applyZoom(){
+  try{
+    var d = $('#view').contentDocument;
+    if (d && d.documentElement) d.documentElement.style.zoom = zoom;
+  }catch(e){ zoomOK = false; }        // file:// 之下取不到 iframe 內容
+  $('#zl').textContent = Math.round(zoom*100) + '%';
+  $('#fsUp').disabled = $('#fsDn').disabled = !zoomOK;
+}
+function setZoom(z){
+  zoom = Math.max(0.5, Math.min(2.5, Math.round(z*10)/10));
+  LS('zoom', zoom); applyZoom();
+}
+
+/* ---------- 樹狀選單 ---------- */
+function buildItem(it){
+  var li = document.createElement('li');
+  if (it.group) {                     // 子資料夾分組（介紹／景點／美食）
+    li.className = 'group';
+    li.innerHTML = '<span class="tgl">▼</span><b>' + esc(it.n) +
+      '</b><span class="no">' + it.total + '</span>';
+    var cu = document.createElement('ul');
+    cu.className = 'children';
+    it.children.forEach(function(c){ cu.appendChild(buildItem(c)); });
+    li.appendChild(cu);
+    li.onclick = function(e){
+      e.stopPropagation();
+      li.classList.toggle('closed');
+      li.querySelector('.tgl').textContent = li.classList.contains('closed') ? '▶' : '▼';
+    };
+    return li;
+  }
+  li.dataset.path = it.p;
+  li.title = it.n.replace(/\.html$/,'') + '　(' + fmt(it.s) + ')';
+  li.textContent = it.n.replace(/\.html$/,'');
+  li.onclick = function(e){ e.stopPropagation(); openTab(it); };
+  return li;
+}
+function buildTree(){
+  var side = $('#side'), open = LS('open') || {};   // 預設全部展開，只有收合過的才記住
+  TREE.forEach(function(f){
+    var d = document.createElement('div');
+    d.className = 'fold' + (open[f.name] === false ? ' closed' : '');
+    d.dataset.name = f.name;
+    var hd = document.createElement('div');
+    hd.className = 'hd';
+    hd.innerHTML = '<span class="ar">▼</span><span>'+esc(f.name)+
+                   '</span><span class="cnt">'+f.total+'</span>';
+    hd.onclick = function(){
+      d.classList.toggle('closed');
+      var o = LS('open')||{}; o[f.name] = !d.classList.contains('closed'); LS('open',o);
+      syncArrow(d);
+    };
+    d.appendChild(hd);
+    syncArrow(d);
+    var ul = document.createElement('ul');
+    f.files.forEach(function(it){ ul.appendChild(buildItem(it)); });
+    d.appendChild(ul);
+    side.appendChild(d);
+  });
+}
+function syncArrow(d){
+  d.querySelector('.ar').textContent = d.classList.contains('closed') ? '▶' : '▼';
+}
+function esc(s){ return s.replace(/[&<>"]/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function fmt(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' MB'
+                : n>=1024 ? Math.round(n/1024)+' KB' : n+' B'; }
+
+/* ---------- 搜尋 ---------- */
+function search(){
+  var t = $('#q').value.trim().toLowerCase(), hit = 0;
+  var open = LS('open') || {};
+  document.querySelectorAll('.fold').forEach(function(d){
+    var folderHit = t && d.dataset.name.toLowerCase().indexOf(t) >= 0, any = folderHit;
+    d.querySelectorAll('li[data-path]').forEach(function(li){
+      var grp = li.closest('li.group');
+      var grpHit = grp && grp.querySelector(':scope > b').textContent.toLowerCase().indexOf(t) >= 0;
+      var ok = !t || folderHit || grpHit || li.textContent.toLowerCase().indexOf(t) >= 0;
+      li.classList.toggle('hid', !ok);
+      if (ok) any = true;
+    });
+    d.querySelectorAll('li.group').forEach(function(g){
+      var vis = !!g.querySelector('li[data-path]:not(.hid)');
+      g.classList.toggle('hid', !vis);
+      if (t && vis) { g.classList.remove('closed'); g.querySelector('.tgl').textContent = '▼'; }
+    });
+    d.classList.toggle('hid', !!t && !any);
+    if (!t || any) hit++;
+    if (t && any) d.classList.remove('closed');
+    else if (!t) d.classList.toggle('closed', open[d.dataset.name] === false);
+    syncArrow(d);
+  });
+  $('#noHit').style.display = (t && !hit) ? 'block' : 'none';
+}
+
+/* ---------- 分頁 ---------- */
+function blankTab(){ return { p:null, n:'新分頁', s:0 }; }
+function newTab(){
+  tabs.push(blankTab());
+  activate(tabs.length - 1);
+  renderTabs(); saveTabs();
+}
+/* 單擊左欄＝取代目前分頁，要另開請按「＋」；已開啟的檔案直接切過去 */
+function openTab(it){
+  if (mobile()) $('#side').classList.add('hide');
+  var i = tabs.findIndex(function(t){ return t.p === it.p; });
+  if (i >= 0) { activate(i); return; }
+  var cur = tabs[active];
+  if (cur){ cur.p=it.p; cur.n=it.n; cur.s=it.s; activate(active); }
+  else { tabs.push({ p:it.p, n:it.n, s:it.s }); activate(tabs.length - 1); }
+  renderTabs(); saveTabs();
+}
+function closeTab(i, ev){
+  if (ev) ev.stopPropagation();
+  tabs.splice(i,1);
+  if (!tabs.length) tabs.push(blankTab());
+  if (active >= tabs.length) active = tabs.length - 1;
+  activate(active);
+  renderTabs(); saveTabs();
+}
+function renderTabs(){
+  var el = $('#tabs'); el.innerHTML = '';
+  tabs.forEach(function(t,i){
+    var d = document.createElement('div');
+    d.className = 'tab' + (i===active ? ' on' : '');
+    d.innerHTML = '<span class="nm">'+esc(t.n.replace(/\.html$/,''))+'</span><span class="x">×</span>';
+    d.onclick = function(){ activate(i); };
+    d.onauxclick = function(e){ if (e.button===1) closeTab(i,e); };
+    d.querySelector('.x').onclick = function(e){ closeTab(i,e); };
+    el.appendChild(d);
+  });
+  var add = document.createElement('div');
+  add.className = 'tab add'; add.title = '新增分頁（Ctrl+T）';
+  add.textContent = '＋';
+  add.onclick = newTab;
+  el.appendChild(add);
+  var on = el.querySelector('.tab.on');
+  if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function activate(i){
+  active = i; var t = tabs[i]; if (!t) return showEmpty();
+  if (!t.p){                       // 空白分頁：等使用者從左欄挑檔案
+    showEmpty(); active = i; renderTabs(); saveTabs();
+    history.replaceState(null, '', location.pathname);
+    return;
+  }
+  $('#empty').style.display='none'; $('#panes').style.display='flex';
+  $('#bar').style.display='flex';
+  $('#bar .path').textContent = t.p.replace(/\.html$/,'').replace(/(^|\/)\d+-/g,'$1').split('/').join(' › ');
+  $('#pop').href = url(t.p);
+  document.querySelectorAll('#side li[data-path]').forEach(function(li){
+    li.classList.toggle('on', li.dataset.path === t.p); });
+  renderTabs();
+  var want = url(t.p);
+  if ($('#view').getAttribute('src') !== want) $('#view').setAttribute('src', want);
+  document.title = t.n.replace(/\.html$/,'') + '｜義大利導覽';
+  saveTabs();
+  // 網址列同步成 #f=<路徑>，複製網址就能分享這一頁
+  history.replaceState(null, '', '#f=' + encodeURIComponent(t.p));
+}
+function showEmpty(){
+  active=-1; $('#empty').style.display='flex'; $('#panes').style.display='none';
+  $('#bar').style.display='none'; document.title = '義大利導覽';
+  document.querySelectorAll('#side li').forEach(function(li){ li.classList.remove('on'); });
+}
+function url(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+function saveTabs(){ LS('tabs', tabs.map(function(t){ return {p:t.p,n:t.n,s:t.s}; }));
+  LS('active', active); }
+
+/* ---------- 深連結 #f=<路徑> ---------- */
+function findItem(p){
+  var hit = null;
+  function walk(items){
+    items.forEach(function(it){
+      if (hit) return;
+      if (it.p === p) hit = it;
+      else if (it.children) walk(it.children);
+    });
+  }
+  TREE.forEach(function(f){ walk(f.files); });
+  return hit;
+}
+function openFromHash(){
+  var m = location.hash.match(/^#f=(.+)$/);
+  if (!m) return false;
+  var p; try { p = decodeURIComponent(m[1]); } catch(e){ return false; }
+  var it = findItem(p);
+  if (!it) return false;
+  var i = tabs.findIndex(function(t){ return t.p === it.p; });
+  if (i < 0){ tabs.push({ p:it.p, n:it.n, s:it.s }); i = tabs.length - 1; }
+  activate(i); renderTabs(); saveTabs();
+  var li = document.querySelector('#side li[data-path="'+CSS.escape(it.p)+'"]');
+  if (li){
+    for (var el = li.parentElement; el && el.id !== 'side'; el = el.parentElement){
+      el.classList.remove('closed');
+      if (el.classList.contains('fold')) syncArrow(el);
+      var tg = el.tagName === 'LI' && el.querySelector(':scope > .tgl');
+      if (tg) tg.textContent = '▼';
+    }
+    li.scrollIntoView({block:'center'});
+  }
+  return true;
+}
+
+/* ---------- 啟動 ---------- */
+function init(){
+  applyZoom();
+  buildTree();
+  if (mobile()) $('#side').classList.add('hide');
+
+  $('#q').oninput = search;
+  $('#q').onfocus = function(){ $('#side').classList.remove('hide'); };
+  $('#fsUp').onclick = function(){ setZoom(zoom + 0.1); };
+  $('#fsDn').onclick = function(){ setZoom(zoom - 0.1); };
+  $('#view').onload = applyZoom;
+  $('#tog').onclick = function(){ $('#side').classList.toggle('hide'); };
+
+  // 左欄寬度可拖曳
+  var drag=false;
+  $('#gutter').onmousedown = function(){ drag=true; document.body.style.userSelect='none';
+    $('#view').style.pointerEvents='none'; };
+  document.onmousemove = function(e){ if(!drag) return;
+    var w=Math.max(160,Math.min(560,e.clientX)); $('#side').style.width=w+'px'; LS('sw',w); };
+  document.onmouseup = function(){ if(drag){ drag=false; document.body.style.userSelect='';
+    $('#view').style.pointerEvents=''; } };
+  var sw = LS('sw'); if (sw && !mobile()) $('#side').style.width = sw+'px';
+
+  document.addEventListener('keydown', function(e){
+    if ((e.ctrlKey||e.metaKey) && e.key==='t'){ e.preventDefault(); newTab(); }
+    else if ((e.ctrlKey||e.metaKey) && e.key==='w'){ if(active>=0){ e.preventDefault(); closeTab(active); } }
+    else if ((e.ctrlKey||e.metaKey) && e.key==='f'){ e.preventDefault(); $('#q').focus(); $('#q').select(); }
+    else if (e.key==='Escape' && document.activeElement===$('#q')){ $('#q').value=''; search(); $('#q').blur(); }
+  });
+
+  // 還原上次開啟的分頁（只保留仍存在的頁面）
+  var saved = (LS('tabs') || []).filter(function(s){ return !s.p || findItem(s.p); });
+  saved.forEach(function(s){ tabs.push({p:s.p,n:s.n,s:s.s}); });
+  if (openFromHash()) { /* 網址指定的檔案優先 */ }
+  else if (tabs.length){ renderTabs(); activate(Math.min(LS('active')||0, tabs.length-1)); }
+  else showEmpty();
+  window.addEventListener('hashchange', openFromHash);
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
