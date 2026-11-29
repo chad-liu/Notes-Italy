@@ -131,7 +131,7 @@ iframe{border:0;width:100%;height:100%;background:#fff}
 </div>
 <script>
 // 下一行由 build.js 自動產生，請勿手動編輯
-var TREE = [{"name":"總覽","total":4,"files":[{"n":"義大利披薩介紹.html","p":"1-總覽/義大利披薩介紹.html","s":30412},{"n":"義大利建築詳細介紹.html","p":"1-總覽/義大利建築詳細介紹.html","s":41109},{"n":"義大利藝術詳細介紹.html","p":"1-總覽/義大利藝術詳細介紹.html","s":54809},{"n":"義大利麵食介紹.html","p":"1-總覽/義大利麵食介紹.html","s":26734}]},{"name":"威尼斯","total":2,"files":[{"n":"威尼斯共和國大事記.html","p":"2-威尼斯/威尼斯共和國大事記.html","s":69338},{"n":"威尼斯導覽.html","p":"2-威尼斯/威尼斯導覽.html","s":54159}]},{"name":"馬泰拉","total":1,"files":[{"n":"馬泰拉導覽.html","p":"3-馬泰拉/馬泰拉導覽.html","s":26245}]},{"name":"那不勒斯","total":1,"files":[{"n":"那不勒斯導覽.html","p":"4-那不勒斯/那不勒斯導覽.html","s":39760}]},{"name":"龐貝","total":1,"files":[{"n":"龐貝介紹.html","p":"5-龐貝/龐貝介紹.html","s":35370}]},{"name":"托斯卡尼","total":1,"files":[{"n":"西恩那導覽.html","p":"7-托斯卡尼/西恩那導覽.html","s":37992}]},{"name":"佛羅倫斯","total":1,"files":[{"n":"佛羅倫斯導覽.html","p":"8-佛羅倫斯/佛羅倫斯導覽.html","s":34322}]}];
+var TREE = [{"name":"總覽","total":4,"files":[{"n":"義大利披薩介紹.html","p":"1-總覽/義大利披薩介紹.html","s":30412},{"n":"義大利建築詳細介紹.html","p":"1-總覽/義大利建築詳細介紹.html","s":41109},{"n":"義大利藝術詳細介紹.html","p":"1-總覽/義大利藝術詳細介紹.html","s":54809},{"n":"義大利麵食介紹.html","p":"1-總覽/義大利麵食介紹.html","s":26734}]},{"name":"威尼斯","total":2,"files":[{"n":"威尼斯共和國大事記.html","p":"2-威尼斯/威尼斯共和國大事記.html","s":69338},{"n":"威尼斯導覽.html","p":"2-威尼斯/威尼斯導覽.html","s":54159}]},{"name":"馬泰拉","total":1,"files":[{"n":"馬泰拉導覽.html","p":"3-馬泰拉/馬泰拉導覽.html","s":26245}]},{"name":"那不勒斯","total":2,"files":[{"n":"那不勒斯導覽.html","p":"4-那不勒斯/那不勒斯導覽.html","s":39760},{"n":"龐貝介紹.html","p":"4-那不勒斯/龐貝介紹.html","s":35370}]},{"name":"托斯卡尼","total":1,"files":[{"n":"西恩那導覽.html","p":"7-托斯卡尼/西恩那導覽.html","s":37992}]},{"name":"佛羅倫斯","total":1,"files":[{"n":"佛羅倫斯導覽.html","p":"8-佛羅倫斯/佛羅倫斯導覽.html","s":34322}]}];
 var tabs = [], active = -1;
 var $ = function(s){ return document.querySelector(s); };
 var mobile = function(){ return window.matchMedia('(max-width:760px)').matches; };
@@ -318,17 +318,19 @@ function saveTabs(){ LS('tabs', tabs.map(function(t){ return {p:t.p,n:t.n,s:t.s}
 
 /* ---------- 深連結 #f=<路徑> ---------- */
 function findItem(p){
-  var hit = null;
+  var hit = null, byName = [];
+  var name = p.split('/').pop();
   function walk(items){
     items.forEach(function(it){
-      if (hit) return;
       if (it.p === p) hit = it;
-      else if (it.children) walk(it.children);
+      if (it.n === name) byName.push(it);
+      if (it.children) walk(it.children);
     });
   }
   TREE.forEach(function(f){ walk(f.files); });
-  // 舊路徑轉址：頁面原本放在「城市/介紹/」底下，已移到「城市/」，舊的分享連結仍要能開
-  if (!hit && p.indexOf('/介紹/') >= 0) return findItem(p.replace('/介紹/', '/'));
+  // 舊路徑轉址：檔案搬到別的資料夾後（例如拿掉「介紹」子資料夾、龐貝併入那不勒斯），
+  // 舊的分享連結仍要能開：路徑找不到時改用檔名比對，檔名唯一才採用，避免開錯頁
+  if (!hit && byName.length === 1) hit = byName[0];
   return hit;
 }
 function openFromHash(){
