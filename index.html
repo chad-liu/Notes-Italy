@@ -327,6 +327,8 @@ function findItem(p){
     });
   }
   TREE.forEach(function(f){ walk(f.files); });
+  // 舊路徑轉址：頁面原本放在「城市/介紹/」底下，已移到「城市/」，舊的分享連結仍要能開
+  if (!hit && p.indexOf('/介紹/') >= 0) return findItem(p.replace('/介紹/', '/'));
   return hit;
 }
 function openFromHash(){
@@ -381,9 +383,12 @@ function init(){
     else if (e.key==='Escape' && document.activeElement===$('#q')){ $('#q').value=''; search(); $('#q').blur(); }
   });
 
-  // 還原上次開啟的分頁（只保留仍存在的頁面）
-  var saved = (LS('tabs') || []).filter(function(s){ return !s.p || findItem(s.p); });
-  saved.forEach(function(s){ tabs.push({p:s.p,n:s.n,s:s.s}); });
+  // 還原上次開啟的分頁（只保留仍存在的頁面，舊路徑換成新路徑）
+  (LS('tabs') || []).forEach(function(s){
+    if (!s.p) { tabs.push(blankTab()); return; }
+    var it = findItem(s.p);
+    if (it) tabs.push({ p:it.p, n:it.n, s:it.s });
+  });
   if (openFromHash()) { /* 網址指定的檔案優先 */ }
   else if (tabs.length){ renderTabs(); activate(Math.min(LS('active')||0, tabs.length-1)); }
   else showEmpty();
