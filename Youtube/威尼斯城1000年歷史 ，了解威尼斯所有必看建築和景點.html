@@ -17,6 +17,11 @@ header.top p{margin:0;color:#dcebe9;max-width:760px}
 .video{max-width:1000px;margin:26px auto 0;padding:0 24px}
 .video .frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(15,61,70,.22)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .thumb{position:absolute;inset:0;display:block;color:#fff}
+.video .thumb img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.video .thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:#e62117;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.video .thumb .hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(0,0,0,.6);font-size:.9rem;text-align:center}
+.video .thumb:hover{text-decoration:none}.video .thumb:hover img{opacity:.9}
 .video .src{font-size:.85rem;color:var(--muted);margin:8px 2px 0}
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);margin-top:26px}
 nav .navinner{max-width:1000px;margin:auto;padding:10px 22px;display:flex;gap:8px;overflow:auto;white-space:nowrap}
@@ -53,9 +58,19 @@ footer{background:#173c44;color:#e9f0ed;padding:30px 24px;font-size:.88rem}foote
 </div></header>
 
 <div class="video">
- <div class="frame">
+ <div class="frame" id="player">
   <iframe src="https://www.youtube-nocookie.com/embed/my3if8yHBXQ" title="威尼斯城1000年歷史，了解威尼斯所有必看建築和景點" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
  </div>
+ <script>
+ // YouTube 嵌入需要 HTTP Referer；用 file:// 直接開啟本機檔案時不會送出，播放器會顯示「錯誤 153」。
+ // 這種情況改成顯示縮圖，點擊後到 YouTube 觀看。
+ if (!/^https?:$/.test(location.protocol)) {
+  document.getElementById('player').innerHTML =
+   '<a class="thumb" href="https://www.youtube.com/watch?v=my3if8yHBXQ" target="_blank" rel="noopener">' +
+   '<img src="https://i.ytimg.com/vi/my3if8yHBXQ/hqdefault.jpg" alt="影片縮圖">' +
+   '<span class="play">▶</span><span class="hint">本機開啟無法內嵌播放，點此到 YouTube 觀看</span></a>';
+ }
+ </script>
  <p class="src">影片來源：<a href="https://www.youtube.com/watch?v=my3if8yHBXQ" target="_blank" rel="noopener">YouTube｜威尼斯城1000年歷史，了解威尼斯所有必看建築和景點</a>。以下內容依影片逐字稿整理，修正語音辨識錯字並分段加上標題。</p>
 </div>
 
