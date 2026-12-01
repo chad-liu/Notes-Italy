@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="影片筆記：巴里老城區——義大利南部第三大城、前往馬泰拉的門戶。白色石頭迷宮般的巷弄、夏至陽光穿過玫瑰窗的聖薩比諾主教座堂與巴洛克地下室、安葬聖誕老人原型聖尼古拉的聖殿，以及傍晚的義式冰淇淋。">
+<title>巴里老城區｜影片筆記</title>
+<style>
+:root{--ink:#292820;--muted:#716d62;--sea:#a85d42;--sea2:#f4ebe1;--olive:#65705a;--gold:#b0812f;--paper:#fbf8f1;--line:#ddd3c3;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+a{color:var(--sea);text-decoration:none}a:hover{text-decoration:underline}
+header.top{background:linear-gradient(135deg,#4b4636,#65705a 50%,#a85d42);color:#fff}
+header.top .inner{max-width:1000px;margin:auto;padding:38px 24px 30px}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.76rem;color:#f1dcc0}
+header.top h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.3;margin:8px 0 6px}
+header.top p{margin:0;color:#f3ede2;max-width:760px}
+.video{max-width:1000px;margin:26px auto 0;padding:0 24px}
+.video .frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(75,70,54,.25)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .thumb{position:absolute;inset:0;display:block;color:#fff}
+.video .thumb img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.video .thumb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:#e62117;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.video .thumb .hint{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(0,0,0,.6);font-size:.9rem;text-align:center}
+.video .thumb:hover{text-decoration:none}.video .thumb:hover img{opacity:.9}
+.video .src{font-size:.85rem;color:var(--muted);margin:8px 2px 0}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);margin-top:26px}
+nav .navinner{max-width:1000px;margin:auto;padding:10px 22px;display:flex;gap:8px;overflow:auto;white-space:nowrap}
+nav a{font-size:.88rem;padding:6px 10px;border-radius:20px;color:var(--ink)}nav a:hover{background:var(--sea2);text-decoration:none}
+main{max-width:1000px;margin:auto;padding:30px 24px 80px}
+section{padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:62px}
+h2{font-size:1.65rem;line-height:1.35;margin:0 0 14px;color:#7d4430}
+h3{font-size:1.15rem;margin:22px 0 6px;color:#3f3d33}
+p{margin:8px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:1.3rem;color:#a85d42}
+.stats span{font-size:.85rem;color:var(--muted)}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.scenes div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--olive);border-radius:10px;padding:10px 14px;font-size:.94rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vs div{padding:12px 16px}.vs div:first-child{border-right:1px solid var(--line)}
+.vs b{display:block;color:#7d4430;margin-bottom:4px}
+.vs ul{margin:0;padding-left:1.2em}
+.sun{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#fff6e3,#f4ebe1);border:1px solid #ecd7b2;border-radius:14px;padding:16px 18px;margin:16px 0}
+.sun .icon{font-size:2.4rem;line-height:1}
+.sun b{color:#7d4430}
+.feature{background:var(--sea2);border-left:4px solid var(--sea);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+.joke{background:#fffaf2;border:1px dashed #dcc59a;border-radius:12px;padding:10px 14px;margin:14px 0;color:#5b4520;font-size:.95rem}
+.note{background:#f6f0e3;border-left:4px solid var(--gold);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.9rem;color:#5c4a2a}
+.note b{color:#795d2c}
+.see{font-size:.92rem;color:var(--muted)}
+figure{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;max-height:420px;object-fit:cover}
+figcaption{padding:8px 13px;color:var(--muted);font-size:.82rem}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.92rem;margin:15px 0 22px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#efe6d8;color:#7d4430;white-space:nowrap}tr:last-child td{border-bottom:0}
+footer{background:#3c3a2f;color:#efe9de;padding:30px 24px;font-size:.88rem}footer .inner{max-width:1000px;margin:auto}footer a{color:#f1cfae}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.scenes{grid-template-columns:1fr}.vs{grid-template-columns:1fr}.vs div:first-child{border-right:0;border-bottom:1px solid var(--line)}main{padding:22px 16px 55px}.video{padding:0 16px}header.top .inner{padding:30px 16px 24px}h2{font-size:1.4rem}table{font-size:.84rem}th,td{padding:8px}th{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="inner">
+ <div class="eyebrow">YouTube 影片筆記 · BARI VECCHIA · PUGLIA</div>
+ <h1>巴里老城區</h1>
+ <p>一座白色石頭砌成的迷宮：抬頭就看得到鐘樓，轉角就遇見教堂。夏至那天，陽光還會準時穿過玫瑰窗，落在祭壇前的地板上。</p>
+</div></header>
+
+<div class="video">
+ <div class="frame" id="player">
+  <iframe src="https://www.youtube-nocookie.com/embed/xaIJkn4drA8" title="巴里老城區" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+ </div>
+ <script>
+ // YouTube 嵌入需要 HTTP Referer；用 file:// 直接開啟本機檔案時不會送出，播放器會顯示「錯誤 153」。
+ // 這種情況改成顯示縮圖，點擊後到 YouTube 觀看。
+ if (!/^https?:$/.test(location.protocol)) {
+  document.getElementById('player').innerHTML =
+   '<a class="thumb" href="https://www.youtube.com/watch?v=xaIJkn4drA8" target="_blank" rel="noopener">' +
+   '<img src="https://i.ytimg.com/vi/xaIJkn4drA8/hqdefault.jpg" alt="影片縮圖">' +
+   '<span class="play">▶</span><span class="hint">本機開啟無法內嵌播放，點此到 YouTube 觀看</span></a>';
+ }
+ </script>
+ <p class="src">影片來源：<a href="https://www.youtube.com/watch?v=xaIJkn4drA8" target="_blank" rel="noopener">YouTube｜巴里老城區</a>。以下內容依影片逐字稿整理，修正語音辨識錯字（如「巴黎」應為「巴里」）並分段加上標題。</p>
+</div>
+
+<nav><div class="navinner">
+<a href="#city">認識巴里</a><a href="#maze">白色石頭迷宮</a><a href="#sabino">聖薩比諾主教座堂</a><a href="#crypt">巴洛克地下室</a><a href="#nicola">聖尼古拉聖殿</a><a href="#gelato">義式冰淇淋</a><a href="#summary">總整理</a>
+</div></nav>
+
+<main>
+<!-- 1 -->
+<section id="city" style="border-top:0;padding-top:0">
+<h2>一、認識巴里：前往馬泰拉的門戶</h2>
+<p>巴里是義大利南部的第三大城市，面積約 116 平方公里，人口約 32 萬。放下行李後就可以開始輕鬆慢遊：市區不大，主要景點基本上走路就能到。</p>
+<div class="stats">
+ <div><b>南義第 3</b><span>大城市</span></div>
+ <div><b>約 116 km²</b><span>面積</span></div>
+ <div><b>約 32 萬</b><span>人口</span></div>
+ <div><b>步行</b><span>就能逛完主要景點</span></div>
+</div>
+<div class="feature"><strong>為什麼巴里放在馬泰拉這一區？</strong>巴里是普利亞大區的首府，本身不屬於馬泰拉所在的巴西利卡塔大區；但馬泰拉沒有國鐵幹線直達，多數旅客會先到巴里，再轉乘巴士或 FAL 地方鐵路，約 1.5–2 小時到馬泰拉。詳見〈<a href="馬泰拉導覽.html#transport">馬泰拉導覽</a>〉的交通一節。</div>
+</section>
+
+<!-- 2 -->
+<section id="maze">
+<h2>二、白色石頭迷宮</h2>
+<p>巴里老城像一座奇妙的<strong>白色石頭迷宮</strong>，很容易讓人迷失其中。遊覽巴里，就是要欣賞這裡的街道——它們有著不容錯過、如畫般的魅力，常常讓人覺得像置身電影場景。</p>
+<div class="scenes">
+ <div>走廊、陽台與盆栽植物</div>
+ <div>安靜的居民與古老的招牌</div>
+ <div>拱門小巷，窄街像沒有出口般綿延</div>
+ <div>風景如畫的陽台</div>
+ <div>停在街上的舊摩托車</div>
+ <div>看似隨意停放的汽車</div>
+</div>
+<p>有時一抬頭，就能直接看見大教堂的鐘樓。神話般的白色石頭彷彿主宰著一切，和突出的羅馬式建築風格完美契合。</p>
+</section>
+
+<!-- 3 -->
+<section id="sabino">
+<h2>三、聖薩比諾主教座堂：巴里的地標</h2>
+<p><strong>聖薩比諾主教座堂</strong>是巴里最主要的景點和地標，白色的<strong>羅馬式</strong>外牆格外引人注目。</p>
+<ul>
+<li>教堂正面最上方的<strong>大型玫瑰窗</strong>是這座教堂最大的特色，也是羅馬式建築的最佳典範。</li>
+<li>典雅的白牆，搭配<strong>三座拱門入口</strong>、大型玫瑰窗和精巧的拱形窗，雍容和諧的風采令人神往。</li>
+</ul>
+<div class="sun"><div class="icon">☀️</div><div><b>夏至的光之奇景</b><br>每年 <strong>6 月 21 日</strong>下午，溫暖的陽光會透過正面的玫瑰窗投射進來，剛好落在主祭壇前大理石地板的馬賽克上。</div></div>
+<div class="note"><b>補充：</b>影片把正面頂端的圓窗說成「馬賽克花窗」，它其實是石雕的玫瑰窗；夏至時光影對準的，是地板上同樣呈玫瑰圖案的大理石鑲嵌。由於夏至日期每年在 6 月 20–22 日間浮動，當地的「光之奇景」活動日期也會跟著調整。</div>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Matera_-_cattedrale_di_Matera_-_202209012143.jpeg/960px-Matera_-_cattedrale_di_Matera_-_202209012143.jpeg" alt="馬泰拉主教座堂" loading="lazy"><figcaption>同樣屬於普利亞羅馬式、正面也有玫瑰窗的馬泰拉主教座堂（非巴里）｜圖：Pipito93／Wikimedia Commons，CC BY-SA 4.0</figcaption></figure>
+</section>
+
+<!-- 4 -->
+<section id="crypt">
+<h2>四、金色的巴洛克地下室</h2>
+<p>影片在現場買了包含<strong>地下墓室</strong>的門票，價格 <strong>7 歐元</strong>。走進地下室，就置身在一個充滿金色灰泥和彎曲裝飾的華麗空間：一片迷人的<strong>柱子森林</strong>，以金黃色為主。</p>
+<div class="vs">
+ <div><b>教堂外觀</b><ul><li>白色石牆</li><li>羅馬式（12–13 世紀）</li><li>樸素、對稱、莊重</li></ul></div>
+ <div><b>地下室</b><ul><li>金色灰泥、彎曲裝飾</li><li>後來加上的巴洛克裝修</li><li>華麗、繁複</li></ul></div>
+</div>
+<div class="note"><b>補充：</b>影片同時說地下室是「巴洛克式」又「具有羅馬風格」：地下室的柱子結構是中世紀原有的，金色灰泥裝飾則是 18 世紀加上的巴洛克裝修，所以兩種風格並存。7 歐元是影片拍攝時的票價，實際以現場為準。</div>
+</section>
+
+<!-- 5 -->
+<section id="nicola">
+<h2>五、聖尼古拉聖殿：聖誕老人在這裡安息</h2>
+<p>接著參觀<strong>聖尼古拉聖殿</strong>，這裡安葬著<strong>聖誕老人的原型——聖尼古拉</strong>的遺體。因為保存著聖人遺骨，這座教堂成為天主教世界的朝聖地之一。</p>
+<div class="vs">
+ <div><b>相同之處</b>外觀和聖薩比諾主教座堂一樣，都講究對稱、比例均勻，兩座教堂看起來非常相似。</div>
+ <div><b>最大差別</b>聖尼古拉聖殿正面沒有聖薩比諾主教座堂那面富麗堂皇的大型玫瑰窗。</div>
+</div>
+<div class="note"><b>補充：</b>聖尼古拉是 4 世紀小亞細亞米拉（今土耳其境內）的主教。1087 年，巴里的水手把他的遺骨從米拉運回巴里，隔年開始興建這座聖殿——和威尼斯人從亞歷山大港運回聖馬可遺骨的故事如出一轍。聖尼古拉在東正教也極受尊崇，所以來這裡朝聖的還有許多東正教徒，聖殿內也設有東正教的禮拜空間。</div>
+<p class="see">威尼斯的「偷聖人」故事：〈<a href="../2-威尼斯/威尼斯聖馬克大教堂.html#origin">威尼斯聖馬克大教堂</a>〉。</p>
+</section>
+
+<!-- 6 -->
+<section id="gelato">
+<h2>六、收尾：一支義式冰淇淋</h2>
+<p>到了義大利，一定要吃 <strong>Gelato</strong>。櫥窗裡各式各樣的顏色和口味超級吸引人，每一樣都想吃，但肚子小小的，只能點一支過過癮。</p>
+<div class="joke">看著那位義大利帥哥努力地疊冰淇淋球，真是敬業。</div>
+<p>雖然天色還很亮，其實已經是義大利晚上八、九點了——夏天的南義天黑得很晚。逛完這一圈，就該回去休息了。晚安！</p>
+</section>
+
+<!-- 總整理 -->
+<section id="summary">
+<h2>總整理</h2>
+<table>
+<tr><th>地點</th><th>重點</th></tr>
+<tr><td>巴里老城</td><td>白色石頭迷宮，拱門小巷、陽台、舊摩托車，步行即可逛完</td></tr>
+<tr><td>聖薩比諾主教座堂</td><td>羅馬式白色外牆、三座入口、大型玫瑰窗；夏至陽光照在祭壇前的地板</td></tr>
+<tr><td>主教座堂地下室</td><td>含地下室門票 7 歐元（影片拍攝時）；金色巴洛克裝飾的柱子森林</td></tr>
+<tr><td>聖尼古拉聖殿</td><td>安葬聖誕老人原型聖尼古拉；外觀與主教座堂相似，但沒有大型玫瑰窗</td></tr>
+<tr><td>義式冰淇淋</td><td>收尾必吃；夏天晚上八、九點天都還很亮</td></tr>
+</table>
+<p class="see">下一站：〈<a href="馬泰拉導覽.html">馬泰拉導覽</a>〉。</p>
+</section>
+</main>
+
+<footer><div class="inner">
+<p>本頁內容整理自 YouTube 影片〈<a href="https://www.youtube.com/watch?v=xaIJkn4drA8" target="_blank" rel="noopener">巴里老城區</a>〉逐字稿，票價與資訊以影片拍攝時為準。圖片來自 Wikimedia Commons，依圖說標示作者與授權。</p>
+</div></footer>
+</body>
+</html>
