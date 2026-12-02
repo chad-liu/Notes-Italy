@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>義大利導覽</title>
 <meta name="description" content="義大利旅遊筆記：威尼斯、馬泰拉、那不勒斯、龐貝、羅馬、托斯卡尼、佛羅倫斯、米蘭">
+<script>
+/* 在畫面繪製前先套用主題，避免深色模式使用者看到白畫面閃一下 */
+(function(){var t=null;try{t=JSON.parse(localStorage.getItem('it.theme'))}catch(e){}
+if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='1' height='2' fill='%23009246'/><rect x='1' width='1' height='2' fill='%23fff'/><rect x='2' width='1' height='2' fill='%23ce2b37'/></svg>">
 <style>
 :root{
@@ -12,7 +18,17 @@
   --accent:#285b78;--accent2:#17324d;--hot:#b8442a;
   --side:#f7f9fb;--hover:#e8eef2;--sel:#dce8f0;
   --it-g:#009246;--it-r:#ce2b37;
+  color-scheme:light;
 }
+/* 深色模式：由 JS 設定 <html data-theme="dark">（預設跟隨系統，可手動切換並記住） */
+:root[data-theme="dark"]{
+  --bg:#12181d;--panel:#1a2229;--ink:#dde6ec;--muted:#93a7b4;--line:#2d3a44;
+  --accent:#6fb4d8;--accent2:#a9d3ea;--hot:#ef8a6e;
+  --side:#161d23;--hover:#232e37;--sel:#2a3f4e;
+  color-scheme:dark;
+}
+:root[data-theme="dark"] #top::after{
+  background:linear-gradient(90deg,var(--it-g) 0 33.3%,#e8e8e8 33.3% 66.6%,var(--it-r) 66.6%)}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -91,6 +107,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 /* ---- 內容區 ---- */
 #panes{flex:1;min-height:0;display:flex}
 iframe{border:0;width:100%;height:100%;background:#fff}
+:root[data-theme="dark"] iframe{background:#111}
 #empty{flex:1;display:flex;align-items:center;justify-content:center;
   color:var(--muted);font-size:13.5px;text-align:center;line-height:2;padding:20px}
 #empty b{color:var(--accent2);font-size:18px;letter-spacing:.08em}
@@ -117,6 +134,7 @@ iframe{border:0;width:100%;height:100%;background:#fff}
   <button class="btn" id="fsDn" title="縮小右邊內容">A−</button>
   <span id="zl">100%</span>
   <button class="btn" id="fsUp" title="放大右邊內容">A+</button>
+  <button class="btn" id="theme" title="切換深色／淺色模式" aria-label="切換深色／淺色模式">🌙</button>
 </div>
 
 <div id="main">
@@ -142,6 +160,41 @@ function LS(k, v){
     if (v === undefined) { var r = localStorage.getItem('it.'+k); return r===null?null:JSON.parse(r); }
     localStorage.setItem('it.'+k, JSON.stringify(v));
   }catch(e){}
+}
+
+/* ---------- 深色／淺色模式 ---------- */
+/* 外框（左欄、分頁、工具列）用 CSS 變數換色。
+   右邊的內容頁各自有獨立樣式，所以在 iframe 載入後注入一段樣式：整頁反色，
+   圖片、影片與「用 background-image 放照片」的區塊再反色一次，照片才不會變成底片。
+   只在 http(s) 同源時有效；file:// 下取不到 iframe 內容，內容頁維持原樣。 */
+var DARK_CSS = 'html{filter:invert(1) hue-rotate(180deg);background:#fff}' +
+  'img,video,canvas,picture,.it-bg{filter:invert(1) hue-rotate(180deg)}';
+function curTheme(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+function applyFrameTheme(){
+  try{
+    var d = $('#view').contentDocument;
+    if (!d || !d.documentElement) return;
+    var st = d.getElementById('it-dark');
+    if (curTheme() !== 'dark') { if (st) st.remove(); return; }
+    if (!st) {
+      st = d.createElement('style'); st.id = 'it-dark'; st.textContent = DARK_CSS;
+      (d.head || d.documentElement).appendChild(st);
+    }
+    // 找出以 background-image 放照片的元素（頁首大圖等），讓它們不被反色
+    var all = d.querySelectorAll('body *, body'), w = d.defaultView;
+    for (var i = 0; i < all.length; i++) {
+      var bg = w.getComputedStyle(all[i]).backgroundImage;
+      if (bg && bg.indexOf('url(') >= 0) all[i].classList.add('it-bg');
+    }
+  }catch(e){}
+}
+function setTheme(t, save){
+  document.documentElement.setAttribute('data-theme', t);
+  if (save) LS('theme', t);
+  var b = $('#theme');
+  if (b) { b.textContent = t === 'dark' ? '☀️' : '🌙';
+    b.title = t === 'dark' ? '切換為淺色模式' : '切換為深色模式'; }
+  applyFrameTheme();
 }
 
 /* ---------- 內容縮放 ---------- */
@@ -365,7 +418,14 @@ function init(){
   $('#q').onfocus = function(){ $('#side').classList.remove('hide'); };
   $('#fsUp').onclick = function(){ setZoom(zoom + 0.1); };
   $('#fsDn').onclick = function(){ setZoom(zoom - 0.1); };
-  $('#view').onload = applyZoom;
+  $('#view').onload = function(){ applyZoom(); applyFrameTheme(); };
+  setTheme(curTheme(), false);                       // 同步按鈕圖示（主題本身已在 <head> 先套用）
+  $('#theme').onclick = function(){ setTheme(curTheme() === 'dark' ? 'light' : 'dark', true); };
+  if (window.matchMedia) {                           // 沒手動選過時，跟著系統設定即時切換
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var follow = function(e){ if (LS('theme') !== 'light' && LS('theme') !== 'dark') setTheme(e.matches ? 'dark' : 'light', false); };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
   $('#tog').onclick = function(){ $('#side').classList.toggle('hide'); };
 
   // 左欄寬度可拖曳
