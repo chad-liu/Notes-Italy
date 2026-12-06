@@ -168,7 +168,9 @@ function LS(k, v){
    圖片、影片與「用 background-image 放照片」的區塊再反色一次，照片才不會變成底片。
    只在 http(s) 同源時有效；file:// 下取不到 iframe 內容，內容頁維持原樣。 */
 var DARK_CSS = 'html{filter:invert(1) hue-rotate(180deg);background:#fff}' +
-  'img,video,canvas,picture,.it-bg{filter:invert(1) hue-rotate(180deg)}';
+  'img,video,iframe,canvas,picture,.it-bg{filter:invert(1) hue-rotate(180deg)}' +
+  // 全螢幕時外層的反色不會套用，這裡若再反一次會變成底片效果
+  'img:fullscreen,video:fullscreen,iframe:fullscreen{filter:none}';
 function curTheme(){ return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 function applyFrameTheme(){
   try{
